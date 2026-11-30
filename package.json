@@ -15,7 +15,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@prisma/orm-postgres": "8.0.0-rc.22",
+    "@prisma/client": "^6.19.3",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "bcryptjs": "^3.0.3",
@@ -30,15 +30,17 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
       "better-sqlite3",
       "esbuild",
+      "prisma",
       "sqlite3",
       "workerd"
     ]
   },
   "devDependencies": {
-    "@prisma/cli-engine": "0.9.0",
     "@types/node": "^26.6.6",
-    "prisma": "8.0.0-rc.30"
+    "prisma": "^6.19.3"
   }
 }

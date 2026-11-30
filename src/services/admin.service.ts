@@ -1,16 +1,15 @@
-import { or } from "@prisma/orm-postgres/orm-client";
-import { db } from "../prisma/db";
 import { ICreateUserPayload, IFindOneUser } from "../types/user.type";
 import bcrypt from "bcryptjs";
 import {
   ICreateBusPayLoad,
   ICreateBusSchedulePayLoad,
 } from "../types/admin.type";
+import { prisma } from "../libs/prisma";
 
 // get Admin
 
 const getAdmins = async () => {
-  const admin = await db.orm.public.Admin.all();
+  const admin = prisma.admin.findMany();
   return admin;
 };
 
@@ -99,13 +98,11 @@ const isScheduled = async (
   bus_id: number,
   departTime: Date,
   estArrivalTime: Date,
-) =>
-{ 
-
+) => {
   const [st_time, ed_time] = await Promise.all([
-     db.orm.public.BusSchedule.where({ bus_id }).first(),
-     db.orm.public.BusSchedule.where({ bus_id }).first()
-  ])
+    db.orm.public.BusSchedule.where({ bus_id }).first(),
+    db.orm.public.BusSchedule.where({ bus_id }).first(),
+  ]);
 
   if (
     st_time &&
@@ -133,13 +130,12 @@ const createBusSchedule = async (data: ICreateBusSchedulePayLoad) => {
   const isExisted = await isScheduled(bus_id, departTime, estArrivalTime);
   if (isExisted === true) return JSON.parse("Bus Schedule is already existed");
   const schedule = await db.orm.public.BusSchedule.create({
-      bus_id,
-      depart_time: departTime,
-      est_arrival_time: estArrivalTime,
-      per_seat_cost: per_seat_cost,
+    bus_id,
+    depart_time: departTime,
+    est_arrival_time: estArrivalTime,
+    per_seat_cost: per_seat_cost,
   });
   return schedule;
-
 };
 
 // create bus schedule close
@@ -178,7 +174,7 @@ const updateBusSchedule = async (
     bus_id: data.bus_id,
     depart_time: new Date(data.depart_time),
     est_arrival_time: new Date(data.est_arrival_time),
-    per_seat_cost: data.per_seat_cost
+    per_seat_cost: data.per_seat_cost,
   });
   return updateBusSchedule;
 };
